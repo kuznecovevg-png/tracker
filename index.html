@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Трекер обучения · AI engineering</title>
+<style>
+  :root {
+    --bg: #0f1420;
+    --panel: #171e2e;
+    --panel-2: #1e2740;
+    --border: #2a3550;
+    --text: #e6eaf3;
+    --muted: #8b95ad;
+    --accent: #4f8cff;
+    --accent-2: #34d399;
+    --done: #34d399;
+    --locked: #55607a;
+    --danger: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    padding: 24px 16px 60px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  .progress-block {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+  }
+  .progress-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .progress-label { font-size: 14px; font-weight: 600; }
+  .progress-num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar { height: 10px; background: var(--panel-2); border-radius: 6px; overflow: hidden; }
+  .bar-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 6px;
+    transition: width .35s ease;
+  }
+
+  .phase {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .phase-head { margin-bottom: 4px; }
+  .phase-title { font-size: 17px; font-weight: 700; }
+  .phase-months { color: var(--muted); font-size: 13px; }
+  .phase-progress { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    border: 1px solid transparent;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .item.clickable { cursor: pointer; }
+  .item.clickable:hover { background: var(--panel-2); border-color: var(--border); }
+  .item.locked { opacity: .55; }
+  .item.done { background: rgba(52, 211, 153, .06); border-color: rgba(52, 211, 153, .25); }
+
+  .marker {
+    flex: 0 0 22px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+    font-size: 12px;
+    transition: all .15s ease;
+  }
+  .item.done .marker {
+    background: var(--done);
+    border-color: var(--done);
+    color: #06281c;
+  }
+  .item.locked .marker { border-color: var(--locked); color: var(--locked); }
+  .item.active .marker { border-color: var(--accent); }
+
+  .item-body { flex: 1; }
+  .item-title { font-weight: 600; font-size: 15px; }
+  .item.done .item-title { text-decoration: line-through; color: var(--muted); }
+  .item-desc { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    padding: 3px 8px; border-radius: 999px;
+    flex: 0 0 auto; margin-top: 2px;
+    text-transform: uppercase;
+  }
+  .badge.project { background: rgba(79, 140, 255, .15); color: #8fb4ff; }
+  .badge.locked-b { background: rgba(85, 96, 122, .25); color: var(--locked); }
+  .badge.done-b { background: rgba(52, 211, 153, .15); color: var(--done); }
+  .badge.active-b { background: rgba(79, 140, 255, .15); color: var(--accent); }
+
+  .divider { height: 1px; background: var(--border); margin: 16px 0 4px; }
+  .divider-label { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+
+  .footer {
+    margin-top: 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .reset {
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 14px; font-size: 13px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .reset:hover { color: var(--danger); border-color: var(--danger); }
+  .hint { color: var(--muted); font-size: 12px; text-align: right; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Трекер обучения · AI engineering</h1>
+    <div class="sub">Project-first: каждая тема закрывается работающим артефактом. Гейт — следующая тема открывается только после предыдущей.</div>
+  </header>
+
+  <div class="progress-block">
+    <div class="progress-row">
+      <span class="progress-label">Общий прогресс</span>
+      <span class="progress-num" id="progressNum">0 / 0</span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="phases"></div>
+
+  <div class="footer">
+    <button class="reset" id="resetBtn">Сбросить прогресс</button>
+    <div class="hint">Клик по теме — отметить выполненной.<br>Прогресс сохраняется в браузере (localStorage).</div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "ai-mentor-tracker-v1";
+
+const phases = [
+  {
+    title: "Фаза 1 — Python для дела",
+    months: "мес. 1–3",
+    items: [
+      { id: "p1t1", type: "topic", title: "Запуск Python: переменные, типы, ввод/вывод, f-строки", desc: "Установить редактор и uv. CS50P, лекция 0. Первая программа: цена и количество детали → сумма." },
+      { id: "p1t2", type: "topic", title: "Условия (if/elif/else) и циклы (for/while)", desc: "Логика ветвления и повторения. Задачи на обработку прайса." },
+      { id: "p1t3", type: "topic", title: "Списки, словари, множества, кортежи", desc: "Структуры данных и работа с коллекциями." },
+      { id: "p1t4", type: "topic", title: "Функции, аргументы, return", desc: "Вынос логики в переиспользуемые блоки." },
+      { id: "p1t5", type: "topic", title: "Файлы (CSV) и обработка ошибок (try/except)", desc: "Чтение и запись файлов, устойчивость к ошибкам." },
+      { id: "p1t6", type: "topic", title: "Стандартные модули (csv, json, pathlib), venv/uv", desc: "Импорты, окружение проекта, управление зависимостями." },
+      { id: "p1t7", type: "topic", title: "Git: init, add, commit, push, GitHub", desc: "Версионирование кода, коммиты, удалённый репозиторий." },
+      { id: "p1t8", type: "topic", title: "pandas: DataFrame, чтение Excel/CSV, фильтры, группировки", desc: "Анализ табличных данных — основа для прайсов." },
+      { id: "p1p", type: "project", title: "Проект фазы: CLI-скрипт обработки прайса", desc: "Читает прайс запчастей (CSV/Excel) → чистая таблица: уникальные позиции, сортировка, итоги." }
+    ]
+  },
+  {
+    title: "Фаза 2 — что умеет и не умеет ML",
+    months: "мес. 4–6",
+    items: [
+      { id: "p2t1", type: "topic", title: "Задача ML: признаки, таргет, обучение/тест, переобучение", desc: "Интуиция без формул: что модель учится предсказывать." },
+      { id: "p2t2", type: "topic", title: "Регрессия и классификация; метрики", desc: "Точность, precision/recall, MAE/RMSE — как мерить качество." },
+      { id: "p2t3", type: "topic", title: "Деревья решений, случайный лес, градиентный бустинг", desc: "Популярные модели как «чёрные ящики с ручками»." },
+      { id: "p2t4", type: "topic", title: "sklearn: fit/predict, train_test_split, метрики, кросс-валидация", desc: "Практика обучения моделей на данных." },
+      { id: "p2p", type: "project", title: "Проект фазы: прогноз спроса на запчасти", desc: "По истории продаж — привязка к ABC/XYZ, которые ты уже делаешь." }
+    ]
+  },
+  {
+    title: "Фаза 3 — LLM, RAG, агенты",
+    months: "мес. 7–10",
+    items: [
+      { id: "p3t1", type: "topic", title: "Что такое LLM: токены, эмбеддинги, контекст", desc: "Как языковые модели устроены изнутри — интуитивно." },
+      { id: "p3t2", type: "topic", title: "API моделей: запрос/ответ, температура, system prompt, structured output", desc: "Вызовы моделей программно." },
+      { id: "p3t3", type: "topic", title: "Промпт-инжиниринг", desc: "Инструкции, few-shot, разбиение задачи на шаги." },
+      { id: "p3t4", type: "topic", title: "Function calling / tools", desc: "Модель вызывает твои функции." },
+      { id: "p3t5", type: "topic", title: "RAG: чанкинг, эмбеддинги, векторный поиск, гибридный поиск", desc: "Поиск по своим данным (Chroma/pgvector)." },
+      { id: "p3t6", type: "topic", title: "Агенты: ReAct-цикл, tool use, MCP", desc: "Модель действует по шагам с инструментами." },
+      { id: "p3t7", type: "topic", title: "Оценка качества: evals, LLM-as-judge", desc: "Как проверить, что бот отвечает хорошо." },
+      { id: "p3p", type: "project", title: "Проект фазы: RAG-бот по базе запчастей/тендерам", desc: "Отвечает по твоим данным со ссылками на источники." }
+    ]
+  },
+  {
+    title: "Фаза 4 — интеграция в бизнес",
+    months: "мес. 10–14",
+    items: [
+      { id: "p4t1", type: "topic", title: "FastAPI: роуты, валидация, JSON-ответы", desc: "Свой HTTP-сервер на Python." },
+      { id: "p4t2", type: "topic", title: "SQLite/PostgreSQL + pgvector", desc: "Хранение данных и векторный поиск в базе." },
+      { id: "p4t3", type: "topic", title: "Docker: образ, запуск, volumes", desc: "Упаковка приложения для запуска где угодно." },
+      { id: "p4t4", type: "topic", title: "Деплой и мониторинг", desc: "Логи, ошибки, стоимость вызовов." },
+      { id: "p4t5", type: "topic", title: "Интеграция с инструментами", desc: "Почта 74am.ru, прайсы, тендеры." },
+      { id: "p4p", type: "project", title: "Проект фазы: собственный Telegram-бот", desc: "Выпускная работа — отдельный бот для обучения." }
+    ]
+  }
+];
+
+// Flatten all items in order (гейт идёт по этому порядку).
+const allItems = [];
+for (const phase of phases) {
+  for (const item of phase.items) {
+    allItems.push({ ...item, phase: phase.title });
+  }
+}
+const total = allItems.length;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+function saveState(done) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
+}
+
+let done = loadState();
+
+// Если гейт нарушен (например, состояние от старой версии), не чиним молча — просто отдаём как есть.
+function isLocked(index) {
+  if (index === 0) return false;
+  const prev = allItems[index - 1];
+  return !done.has(prev.id);
+}
+
+function render() {
+  const container = document.getElementById("phases");
+  container.innerHTML = "";
+
+  let doneCount = 0;
+  for (const id of done) {
+    if (allItems.some(i => i.id === id)) doneCount++;
+  }
+
+  const numEl = document.getElementById("progressNum");
+  const fillEl = document.getElementById("progressFill");
+  numEl.textContent = doneCount + " / " + total;
+  fillEl.style.width = (total ? (doneCount / total) * 100 : 0) + "%";
+
+  let globalIndex = 0;
+  for (const phase of phases) {
+    const phaseEl = document.createElement("div");
+    phaseEl.className = "phase";
+
+    let phaseDone = 0;
+    const phaseTotal = phase.items.length;
+    for (const item of phase.items) {
+      if (done.has(item.id)) phaseDone++;
+    }
+
+    const head = document.createElement("div");
+    head.className = "phase-head";
+    const title = document.createElement("div");
+    title.className = "phase-title";
+    title.textContent = phase.title;
+    const months = document.createElement("div");
+    months.className = "phase-months";
+    months.textContent = phase.months;
+    const pp = document.createElement("div");
+    pp.className = "phase-progress";
+    pp.textContent = "выполнено " + phaseDone + " из " + phaseTotal;
+    head.appendChild(title);
+    head.appendChild(months);
+    head.appendChild(pp);
+    phaseEl.appendChild(head);
+
+    for (const item of phase.items) {
+      const idx = globalIndex;
+      const locked = isLocked(idx);
+      const isDone = done.has(item.id);
+
+      const itemEl = document.createElement("div");
+      itemEl.className = "item";
+      if (locked) itemEl.classList.add("locked");
+      if (isDone) itemEl.classList.add("done");
+      if (!locked && !isDone) itemEl.classList.add("active");
+      if (!locked) itemEl.classList.add("clickable");
+
+      const marker = document.createElement("div");
+      marker.className = "marker";
+      marker.textContent = isDone ? "✓" : (locked ? "🔒" : "");
+
+      const body = document.createElement("div");
+      body.className = "item-body";
+      const it = document.createElement("div");
+      it.className = "item-title";
+      it.textContent = item.title;
+      const idc = document.createElement("div");
+      idc.className = "item-desc";
+      idc.textContent = item.desc;
+      body.appendChild(it);
+      body.appendChild(idc);
+
+      const badge = document.createElement("div");
+      badge.className = "badge";
+      if (item.type === "project") {
+        badge.classList.add("project");
+        badge.textContent = "Проект";
+      } else if (isDone) {
+        badge.classList.add("done-b");
+        badge.textContent = "Выполнено";
+      } else if (locked) {
+        badge.classList.add("locked-b");
+        badge.textContent = "Закрыто";
+      } else {
+        badge.classList.add("active-b");
+        badge.textContent = "Доступно";
+      }
+
+      itemEl.appendChild(marker);
+      itemEl.appendChild(body);
+      itemEl.appendChild(badge);
+
+      if (!locked) {
+        itemEl.addEventListener("click", () => {
+          if (done.has(item.id)) {
+            // Снятие галочки: сбрасываем это и всё последующее (гейт не пускает назад).
+            done.delete(item.id);
+            for (let k = idx + 1; k < total; k++) {
+              done.delete(allItems[k].id);
+            }
+          } else {
+            done.add(item.id);
+          }
+          saveState(done);
+          render();
+        });
+      }
+
+      phaseEl.appendChild(itemEl);
+      globalIndex++;
+    }
+
+    container.appendChild(phaseEl);
+  }
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Сбросить весь прогресс? Это действие необратимо.")) {
+    done = new Set();
+    saveState(done);
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
