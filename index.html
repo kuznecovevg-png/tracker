@@ -94,10 +94,25 @@
   .item.locked .marker { border-color: var(--locked); color: var(--locked); }
   .item.active .marker { border-color: var(--accent); }
 
-  .item-body { flex: 1; }
+  .item-body { flex: 1; min-width: 0; }
   .item-title { font-weight: 600; font-size: 15px; }
   .item.done .item-title { text-decoration: line-through; color: var(--muted); }
   .item-desc { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  .materials-toggle {
+    display: inline-block; margin-top: 6px;
+    color: var(--accent); font-size: 12px; font-weight: 600;
+    cursor: pointer; background: none; border: none; padding: 0;
+    font-family: inherit;
+  }
+  .materials-toggle:hover { text-decoration: underline; }
+  .resources { display: none; margin-top: 6px; }
+  .resources.open { display: block; }
+  .resources a {
+    display: block; color: #9db9ff; font-size: 13px;
+    text-decoration: none; padding: 2px 0; word-break: break-word;
+  }
+  .resources a:hover { text-decoration: underline; }
 
   .badge {
     font-size: 11px; font-weight: 700; letter-spacing: .04em;
@@ -131,7 +146,7 @@
 <div class="wrap">
   <header>
     <h1>Трекер обучения · AI engineering</h1>
-    <div class="sub">Project-first: каждая тема закрывается работающим артефактом. Гейт — следующая тема открывается только после предыдущей.</div>
+    <div class="sub">Project-first: каждая тема закрывается работающим артефактом. Гейт — следующая тема открывается только после предыдущей. Нажми «Материалы» в теме — увидишь, что читать и смотреть.</div>
   </header>
 
   <div class="progress-block">
@@ -158,52 +173,138 @@ const phases = [
     title: "Фаза 1 — Python для дела",
     months: "мес. 1–3",
     items: [
-      { id: "p1t1", type: "topic", title: "Запуск Python: переменные, типы, ввод/вывод, f-строки", desc: "Установить редактор и uv. CS50P, лекция 0. Первая программа: цена и количество детали → сумма." },
-      { id: "p1t2", type: "topic", title: "Условия (if/elif/else) и циклы (for/while)", desc: "Логика ветвления и повторения. Задачи на обработку прайса." },
-      { id: "p1t3", type: "topic", title: "Списки, словари, множества, кортежи", desc: "Структуры данных и работа с коллекциями." },
-      { id: "p1t4", type: "topic", title: "Функции, аргументы, return", desc: "Вынос логики в переиспользуемые блоки." },
-      { id: "p1t5", type: "topic", title: "Файлы (CSV) и обработка ошибок (try/except)", desc: "Чтение и запись файлов, устойчивость к ошибкам." },
-      { id: "p1t6", type: "topic", title: "Стандартные модули (csv, json, pathlib), venv/uv", desc: "Импорты, окружение проекта, управление зависимостями." },
-      { id: "p1t7", type: "topic", title: "Git: init, add, commit, push, GitHub", desc: "Версионирование кода, коммиты, удалённый репозиторий." },
-      { id: "p1t8", type: "topic", title: "pandas: DataFrame, чтение Excel/CSV, фильтры, группировки", desc: "Анализ табличных данных — основа для прайсов." },
-      { id: "p1p", type: "project", title: "Проект фазы: CLI-скрипт обработки прайса", desc: "Читает прайс запчастей (CSV/Excel) → чистая таблица: уникальные позиции, сортировка, итоги." }
+      { id: "p1t1", type: "topic", title: "Запуск Python: переменные, типы, ввод/вывод, f-строки", desc: "Установить редактор и uv. Первая программа: цена и количество детали → сумма.", resources: [
+        { label: "CS50P · Week 0 — Functions, Variables", url: "https://cs50.harvard.edu/python/2022/notes/0/" },
+        { label: "Kaggle Learn · Python (уроки 1–2)", url: "https://www.kaggle.com/learn/python" },
+        { label: "Официальный туториал Python", url: "https://docs.python.org/3/tutorial/" }
+      ] },
+      { id: "p1t2", type: "topic", title: "Условия (if/elif/else) и циклы (for/while)", desc: "Логика ветвления и повторения. Задачи на обработку прайса.", resources: [
+        { label: "CS50P · Week 1 — Conditionals", url: "https://cs50.harvard.edu/python/2022/notes/1/" },
+        { label: "CS50P · Week 2 — Loops", url: "https://cs50.harvard.edu/python/2022/notes/2/" },
+        { label: "Python · if, for, while (туториал)", url: "https://docs.python.org/3/tutorial/controlflow.html" }
+      ] },
+      { id: "p1t3", type: "topic", title: "Списки, словари, множества, кортежи", desc: "Структуры данных и работа с коллекциями.", resources: [
+        { label: "Python · структуры данных", url: "https://docs.python.org/3/tutorial/datastructures.html" },
+        { label: "Real Python · словари", url: "https://realpython.com/python-dicts/" }
+      ] },
+      { id: "p1t4", type: "topic", title: "Функции, аргументы, return", desc: "Вынос логики в переиспользуемые блоки.", resources: [
+        { label: "Python · определение функций", url: "https://docs.python.org/3/tutorial/controlflow.html#defining-functions" },
+        { label: "Real Python · функции", url: "https://realpython.com/defining-your-own-python-function/" }
+      ] },
+      { id: "p1t5", type: "topic", title: "Файлы (CSV) и обработка ошибок (try/except)", desc: "Чтение и запись файлов, устойчивость к ошибкам.", resources: [
+        { label: "CS50P · Week 6 — File I/O", url: "https://cs50.harvard.edu/python/2022/notes/6/" },
+        { label: "CS50P · Week 3 — Exceptions", url: "https://cs50.harvard.edu/python/2022/notes/3/" },
+        { label: "Python · модуль csv", url: "https://docs.python.org/3/library/csv.html" }
+      ] },
+      { id: "p1t6", type: "topic", title: "Стандартные модули (csv, json, pathlib), venv/uv", desc: "Импорты, окружение проекта, управление зависимостями.", resources: [
+        { label: "CS50P · Week 4 — Libraries", url: "https://cs50.harvard.edu/python/2022/notes/4/" },
+        { label: "uv · документация", url: "https://docs.astral.sh/uv/" },
+        { label: "Python · venv", url: "https://docs.python.org/3/library/venv.html" }
+      ] },
+      { id: "p1t7", type: "topic", title: "Git: init, add, commit, push, GitHub", desc: "Версионирование кода, коммиты, удалённый репозиторий.", resources: [
+        { label: "Pro Git · книга (гл. 1–2)", url: "https://git-scm.com/book/ru/v2" },
+        { label: "GitHub · Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world" },
+        { label: "Git · документация", url: "https://git-scm.com/doc" }
+      ] },
+      { id: "p1t8", type: "topic", title: "pandas: DataFrame, чтение Excel/CSV, фильтры, группировки", desc: "Анализ табличных данных — основа для прайсов.", resources: [
+        { label: "Kaggle Learn · Pandas", url: "https://www.kaggle.com/learn/pandas" },
+        { label: "pandas · 10 минут", url: "https://pandas.pydata.org/docs/user_guide/10min.html" },
+        { label: "pandas · начало работы", url: "https://pandas.pydata.org/docs/getting_started/index.html" }
+      ] },
+      { id: "p1p", type: "project", title: "Проект фазы: CLI-скрипт обработки прайса", desc: "Читает прайс запчастей (CSV/Excel) → чистая таблица: уникальные позиции, сортировка, итоги.", resources: [
+        { label: "Python · csv (чтение/запись)", url: "https://docs.python.org/3/library/csv.html" },
+        { label: "Python · argparse (аргументы CLI)", url: "https://docs.python.org/3/library/argparse.html" }
+      ] }
     ]
   },
   {
     title: "Фаза 2 — что умеет и не умеет ML",
     months: "мес. 4–6",
     items: [
-      { id: "p2t1", type: "topic", title: "Задача ML: признаки, таргет, обучение/тест, переобучение", desc: "Интуиция без формул: что модель учится предсказывать." },
-      { id: "p2t2", type: "topic", title: "Регрессия и классификация; метрики", desc: "Точность, precision/recall, MAE/RMSE — как мерить качество." },
-      { id: "p2t3", type: "topic", title: "Деревья решений, случайный лес, градиентный бустинг", desc: "Популярные модели как «чёрные ящики с ручками»." },
-      { id: "p2t4", type: "topic", title: "sklearn: fit/predict, train_test_split, метрики, кросс-валидация", desc: "Практика обучения моделей на данных." },
-      { id: "p2p", type: "project", title: "Проект фазы: прогноз спроса на запчасти", desc: "По истории продаж — привязка к ABC/XYZ, которые ты уже делаешь." }
+      { id: "p2t1", type: "topic", title: "Задача ML: признаки, таргет, обучение/тест, переобучение", desc: "Интуиция без формул: что модель учится предсказывать.", resources: [
+        { label: "Kaggle · Intro to ML (уроки 1–3)", url: "https://www.kaggle.com/learn/intro-to-machine-learning" },
+        { label: "Google · ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course" }
+      ] },
+      { id: "p2t2", type: "topic", title: "Регрессия и классификация; метрики", desc: "Точность, precision/recall, MAE/RMSE — как мерить качество.", resources: [
+        { label: "Kaggle · Intro to ML (Model Validation)", url: "https://www.kaggle.com/learn/intro-to-machine-learning" },
+        { label: "scikit-learn · метрики", url: "https://scikit-learn.org/stable/modules/model_evaluation.html" }
+      ] },
+      { id: "p2t3", type: "topic", title: "Деревья решений, случайный лес, градиентный бустинг", desc: "Популярные модели как «чёрные ящики с ручками».", resources: [
+        { label: "Kaggle · Intermediate ML", url: "https://www.kaggle.com/learn/intermediate-machine-learning" },
+        { label: "scikit-learn · ансамбли", url: "https://scikit-learn.org/stable/modules/ensemble.html" }
+      ] },
+      { id: "p2t4", type: "topic", title: "sklearn: fit/predict, train_test_split, метрики, кросс-валидация", desc: "Практика обучения моделей на данных.", resources: [
+        { label: "scikit-learn · начало работы", url: "https://scikit-learn.org/stable/getting_started.html" },
+        { label: "scikit-learn · cross-validation", url: "https://scikit-learn.org/stable/modules/cross_validation.html" }
+      ] },
+      { id: "p2p", type: "project", title: "Проект фазы: прогноз спроса на запчасти", desc: "По истории продаж — привязка к ABC/XYZ, которые ты уже делаешь.", resources: [
+        { label: "Kaggle · Time Series", url: "https://www.kaggle.com/learn/time-series" }
+      ] }
     ]
   },
   {
     title: "Фаза 3 — LLM, RAG, агенты",
     months: "мес. 7–10",
     items: [
-      { id: "p3t1", type: "topic", title: "Что такое LLM: токены, эмбеддинги, контекст", desc: "Как языковые модели устроены изнутри — интуитивно." },
-      { id: "p3t2", type: "topic", title: "API моделей: запрос/ответ, температура, system prompt, structured output", desc: "Вызовы моделей программно." },
-      { id: "p3t3", type: "topic", title: "Промпт-инжиниринг", desc: "Инструкции, few-shot, разбиение задачи на шаги." },
-      { id: "p3t4", type: "topic", title: "Function calling / tools", desc: "Модель вызывает твои функции." },
-      { id: "p3t5", type: "topic", title: "RAG: чанкинг, эмбеддинги, векторный поиск, гибридный поиск", desc: "Поиск по своим данным (Chroma/pgvector)." },
-      { id: "p3t6", type: "topic", title: "Агенты: ReAct-цикл, tool use, MCP", desc: "Модель действует по шагам с инструментами." },
-      { id: "p3t7", type: "topic", title: "Оценка качества: evals, LLM-as-judge", desc: "Как проверить, что бот отвечает хорошо." },
-      { id: "p3p", type: "project", title: "Проект фазы: RAG-бот по базе запчастей/тендерам", desc: "Отвечает по твоим данным со ссылками на источники." }
+      { id: "p3t1", type: "topic", title: "Что такое LLM: токены, эмбеддинги, контекст", desc: "Как языковые модели устроены изнутри — интуитивно.", resources: [
+        { label: "Jay Alammar · Illustrated GPT-2", url: "https://jalammar.github.io/illustrated-gpt2/" },
+        { label: "3Blue1Brown · нейросети", url: "https://www.3blue1brown.com/topics/neural-networks" }
+      ] },
+      { id: "p3t2", type: "topic", title: "API моделей: запрос/ответ, температура, system prompt, structured output", desc: "Вызовы моделей программно.", resources: [
+        { label: "OpenAI · API quickstart", url: "https://platform.openai.com/docs/quickstart" },
+        { label: "Anthropic · API docs", url: "https://docs.anthropic.com/en/api/getting-started" }
+      ] },
+      { id: "p3t3", type: "topic", title: "Промпт-инжиниринг", desc: "Инструкции, few-shot, разбиение задачи на шаги.", resources: [
+        { label: "Anthropic · промпт-инжиниринг", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" },
+        { label: "OpenAI · prompt engineering", url: "https://platform.openai.com/docs/guides/prompt-engineering" }
+      ] },
+      { id: "p3t4", type: "topic", title: "Function calling / tools", desc: "Модель вызывает твои функции.", resources: [
+        { label: "OpenAI · function calling", url: "https://platform.openai.com/docs/guides/function-calling" },
+        { label: "Anthropic · tool use", url: "https://docs.anthropic.com/en/docs/build-with-claude/tool-use" }
+      ] },
+      { id: "p3t5", type: "topic", title: "RAG: чанкинг, эмбеддинги, векторный поиск, гибридный поиск", desc: "Поиск по своим данным (Chroma/pgvector).", resources: [
+        { label: "Anthropic · эмбеддинги и RAG", url: "https://docs.anthropic.com/en/docs/build-with-claude/embeddings" },
+        { label: "Chroma · документация", url: "https://docs.trychroma.com/" }
+      ] },
+      { id: "p3t6", type: "topic", title: "Агенты: ReAct-цикл, tool use, MCP", desc: "Модель действует по шагам с инструментами.", resources: [
+        { label: "Anthropic · Building Effective Agents", url: "https://www.anthropic.com/engineering/building-effective-agents" },
+        { label: "MCP · документация", url: "https://modelcontextprotocol.io/" }
+      ] },
+      { id: "p3t7", type: "topic", title: "Оценка качества: evals, LLM-as-judge", desc: "Как проверить, что бот отвечает хорошо.", resources: [
+        { label: "Anthropic · define success (evals)", url: "https://docs.anthropic.com/en/docs/build-with-claude/define-success" },
+        { label: "OpenAI · Evals", url: "https://platform.openai.com/docs/guides/evals" }
+      ] },
+      { id: "p3p", type: "project", title: "Проект фазы: RAG-бот по базе запчастей/тендерам", desc: "Отвечает по твоим данным со ссылками на источники.", resources: [
+        { label: "Chroma · начало работы", url: "https://docs.trychroma.com/docs/overview/getting-started" },
+        { label: "Anthropic · эмбеддинги (RAG-рецепт)", url: "https://docs.anthropic.com/en/docs/build-with-claude/embeddings" }
+      ] }
     ]
   },
   {
     title: "Фаза 4 — интеграция в бизнес",
     months: "мес. 10–14",
     items: [
-      { id: "p4t1", type: "topic", title: "FastAPI: роуты, валидация, JSON-ответы", desc: "Свой HTTP-сервер на Python." },
-      { id: "p4t2", type: "topic", title: "SQLite/PostgreSQL + pgvector", desc: "Хранение данных и векторный поиск в базе." },
-      { id: "p4t3", type: "topic", title: "Docker: образ, запуск, volumes", desc: "Упаковка приложения для запуска где угодно." },
-      { id: "p4t4", type: "topic", title: "Деплой и мониторинг", desc: "Логи, ошибки, стоимость вызовов." },
-      { id: "p4t5", type: "topic", title: "Интеграция с инструментами", desc: "Почта 74am.ru, прайсы, тендеры." },
-      { id: "p4p", type: "project", title: "Проект фазы: собственный Telegram-бот", desc: "Выпускная работа — отдельный бот для обучения." }
+      { id: "p4t1", type: "topic", title: "FastAPI: роуты, валидация, JSON-ответы", desc: "Свой HTTP-сервер на Python.", resources: [
+        { label: "FastAPI · tutorial", url: "https://fastapi.tiangolo.com/tutorial/" }
+      ] },
+      { id: "p4t2", type: "topic", title: "SQLite/PostgreSQL + pgvector", desc: "Хранение данных и векторный поиск в базе.", resources: [
+        { label: "SQLite · документация", url: "https://www.sqlite.org/docs.html" },
+        { label: "pgvector · GitHub", url: "https://github.com/pgvector/pgvector" }
+      ] },
+      { id: "p4t3", type: "topic", title: "Docker: образ, запуск, volumes", desc: "Упаковка приложения для запуска где угодно.", resources: [
+        { label: "Docker · Get Started", url: "https://docs.docker.com/get-started/" }
+      ] },
+      { id: "p4t4", type: "topic", title: "Деплой и мониторинг", desc: "Логи, ошибки, стоимость вызовов.", resources: [
+        { label: "Render · документация деплоя", url: "https://render.com/docs" },
+        { label: "Fly.io · документация", url: "https://fly.io/docs/" }
+      ] },
+      { id: "p4t5", type: "topic", title: "Интеграция с инструментами", desc: "Почта 74am.ru, прайсы, тендеры.", resources: [
+        { label: "Telegram Bot API", url: "https://core.telegram.org/bots/api" }
+      ] },
+      { id: "p4p", type: "project", title: "Проект фазы: собственный Telegram-бот", desc: "Выпускная работа — отдельный бот для обучения.", resources: [
+        { label: "python-telegram-bot · документация", url: "https://docs.python-telegram-bot.org/" },
+        { label: "Telegram Bot API", url: "https://core.telegram.org/bots/api" }
+      ] }
     ]
   }
 ];
@@ -307,6 +408,35 @@ function render() {
       idc.textContent = item.desc;
       body.appendChild(it);
       body.appendChild(idc);
+
+      // Блок материалов (только для разблокированных тем).
+      if (!locked && item.resources && item.resources.length) {
+        const toggle = document.createElement("button");
+        toggle.className = "materials-toggle";
+        toggle.type = "button";
+        toggle.textContent = "📚 Материалы (" + item.resources.length + ")";
+        toggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          res.classList.toggle("open");
+          toggle.textContent = res.classList.contains("open")
+            ? "📚 Свернуть материалы"
+            : "📚 Материалы (" + item.resources.length + ")";
+        });
+
+        const res = document.createElement("div");
+        res.className = "resources";
+        for (const r of item.resources) {
+          const a = document.createElement("a");
+          a.href = r.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = r.label;
+          res.appendChild(a);
+        }
+
+        body.appendChild(toggle);
+        body.appendChild(res);
+      }
 
       const badge = document.createElement("div");
       badge.className = "badge";
