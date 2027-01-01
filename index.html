@@ -146,7 +146,7 @@
 <div class="wrap">
   <header>
     <h1>Трекер обучения · AI engineering</h1>
-    <div class="sub">Project-first: каждая тема закрывается работающим артефактом. Гейт — следующая тема открывается только после предыдущей. Нажми «Материалы» в теме — увидишь, что читать и смотреть.</div>
+    <div class="sub">Project-first: каждая тема закрывается работающим артефактом. Гейт — следующая тема открывается только после предыдущей. Фаза 1 — материалы на русском; Фазы 2–4 — англ. источники (разберём вместе на русском). Нажми «Материалы» в теме — увидишь, что читать.</div>
   </header>
 
   <div class="progress-block">
@@ -174,46 +174,49 @@ const phases = [
     months: "мес. 1–3",
     items: [
       { id: "p1t1", type: "topic", title: "Запуск Python: переменные, типы, ввод/вывод, f-строки", desc: "Установить редактор и uv. Первая программа: цена и количество детали → сумма.", resources: [
-        { label: "CS50P · Week 0 — Functions, Variables", url: "https://cs50.harvard.edu/python/2022/notes/0/" },
-        { label: "Kaggle Learn · Python (уроки 1–2)", url: "https://www.kaggle.com/learn/python" },
-        { label: "Официальный туториал Python", url: "https://docs.python.org/3/tutorial/" }
+        { label: "Stepik «Поколение Python» · модуль 1 «Ввод-вывод данных»", url: "https://stepik.org/course/58852" },
+        { label: "Metanit · Переменные и типы данных", url: "https://metanit.com/python/tutorial/2.2.php" },
+        { label: "Metanit · Консольный ввод и вывод", url: "https://metanit.com/python/tutorial/2.14.php" },
+        { label: "Metanit · Форматирование строк (f-строки)", url: "https://metanit.com/python/tutorial/5.3.php" }
       ] },
       { id: "p1t2", type: "topic", title: "Условия (if/elif/else) и циклы (for/while)", desc: "Логика ветвления и повторения. Задачи на обработку прайса.", resources: [
-        { label: "CS50P · Week 1 — Conditionals", url: "https://cs50.harvard.edu/python/2022/notes/1/" },
-        { label: "CS50P · Week 2 — Loops", url: "https://cs50.harvard.edu/python/2022/notes/2/" },
-        { label: "Python · if, for, while (туториал)", url: "https://docs.python.org/3/tutorial/controlflow.html" }
+        { label: "Stepik «Поколение Python» · модули 2 и 4 (условия, циклы)", url: "https://stepik.org/course/58852" },
+        { label: "Metanit · Условная конструкция if", url: "https://metanit.com/python/tutorial/2.6.php" },
+        { label: "Metanit · Циклы (for/while)", url: "https://metanit.com/python/tutorial/2.7.php" }
       ] },
       { id: "p1t3", type: "topic", title: "Списки, словари, множества, кортежи", desc: "Структуры данных и работа с коллекциями.", resources: [
-        { label: "Python · структуры данных", url: "https://docs.python.org/3/tutorial/datastructures.html" },
-        { label: "Real Python · словари", url: "https://realpython.com/python-dicts/" }
+        { label: "Metanit · Списки", url: "https://metanit.com/python/tutorial/3.1.php" },
+        { label: "Metanit · Кортежи", url: "https://metanit.com/python/tutorial/3.2.php" },
+        { label: "Metanit · Словари", url: "https://metanit.com/python/tutorial/3.3.php" },
+        { label: "Metanit · Множества", url: "https://metanit.com/python/tutorial/3.4.php" }
       ] },
       { id: "p1t4", type: "topic", title: "Функции, аргументы, return", desc: "Вынос логики в переиспользуемые блоки.", resources: [
-        { label: "Python · определение функций", url: "https://docs.python.org/3/tutorial/controlflow.html#defining-functions" },
-        { label: "Real Python · функции", url: "https://realpython.com/defining-your-own-python-function/" }
+        { label: "Metanit · Функции", url: "https://metanit.com/python/tutorial/2.8.php" },
+        { label: "Metanit · Параметры функции", url: "https://metanit.com/python/tutorial/2.15.php" },
+        { label: "Metanit · return и возврат результата", url: "https://metanit.com/python/tutorial/2.16.php" },
+        { label: "Stepik «Поколение Python» · модуль 7 «Функции»", url: "https://stepik.org/course/58852" }
       ] },
       { id: "p1t5", type: "topic", title: "Файлы (CSV) и обработка ошибок (try/except)", desc: "Чтение и запись файлов, устойчивость к ошибкам.", resources: [
-        { label: "CS50P · Week 6 — File I/O", url: "https://cs50.harvard.edu/python/2022/notes/6/" },
-        { label: "CS50P · Week 3 — Exceptions", url: "https://cs50.harvard.edu/python/2022/notes/3/" },
-        { label: "Python · модуль csv", url: "https://docs.python.org/3/library/csv.html" }
+        { label: "Metanit · try...except (исключения)", url: "https://metanit.com/python/tutorial/2.11.php" },
+        { label: "Metanit · Открытие и закрытие файлов", url: "https://metanit.com/python/tutorial/4.1.php" },
+        { label: "Metanit · Файлы CSV", url: "https://metanit.com/python/tutorial/4.3.php" }
       ] },
       { id: "p1t6", type: "topic", title: "Стандартные модули (csv, json, pathlib), venv/uv", desc: "Импорты, окружение проекта, управление зависимостями.", resources: [
-        { label: "CS50P · Week 4 — Libraries", url: "https://cs50.harvard.edu/python/2022/notes/4/" },
-        { label: "uv · документация", url: "https://docs.astral.sh/uv/" },
-        { label: "Python · venv", url: "https://docs.python.org/3/library/venv.html" }
+        { label: "Metanit · Модули и пакеты", url: "https://metanit.com/python/tutorial/2.10.php" },
+        { label: "Metanit · pip и виртуальная среда", url: "https://metanit.com/python/tutorial/6.8.php" },
+        { label: "Metanit · Пакетный менеджер uv", url: "https://metanit.com/python/tutorial/6.10.php" }
       ] },
       { id: "p1t7", type: "topic", title: "Git: init, add, commit, push, GitHub", desc: "Версионирование кода, коммиты, удалённый репозиторий.", resources: [
-        { label: "Pro Git · книга (гл. 1–2)", url: "https://git-scm.com/book/ru/v2" },
-        { label: "GitHub · Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world" },
-        { label: "Git · документация", url: "https://git-scm.com/doc" }
+        { label: "Pro Git · книга на русском", url: "https://git-scm.com/book/ru/v2" },
+        { label: "Git How To · интерактивный тур на русском", url: "https://githowto.com/ru" }
       ] },
       { id: "p1t8", type: "topic", title: "pandas: DataFrame, чтение Excel/CSV, фильтры, группировки", desc: "Анализ табличных данных — основа для прайсов.", resources: [
-        { label: "Kaggle Learn · Pandas", url: "https://www.kaggle.com/learn/pandas" },
-        { label: "pandas · 10 минут", url: "https://pandas.pydata.org/docs/user_guide/10min.html" },
-        { label: "pandas · начало работы", url: "https://pandas.pydata.org/docs/getting_started/index.html" }
+        { label: "pandas · 10 минут (англ. — разберём вместе)", url: "https://pandas.pydata.org/docs/user_guide/10min.html" },
+        { label: "pandas · начало работы (англ. — разберём вместе)", url: "https://pandas.pydata.org/docs/getting_started/index.html" }
       ] },
       { id: "p1p", type: "project", title: "Проект фазы: CLI-скрипт обработки прайса", desc: "Читает прайс запчастей (CSV/Excel) → чистая таблица: уникальные позиции, сортировка, итоги.", resources: [
-        { label: "Python · csv (чтение/запись)", url: "https://docs.python.org/3/library/csv.html" },
-        { label: "Python · argparse (аргументы CLI)", url: "https://docs.python.org/3/library/argparse.html" }
+        { label: "Metanit · Текстовые файлы", url: "https://metanit.com/python/tutorial/4.2.php" },
+        { label: "Metanit · Файлы CSV", url: "https://metanit.com/python/tutorial/4.3.php" }
       ] }
     ]
   },
@@ -411,6 +414,17 @@ function render() {
 
       // Блок материалов (только для разблокированных тем).
       if (!locked && item.resources && item.resources.length) {
+        const res = document.createElement("div");
+        res.className = "resources";
+        for (const r of item.resources) {
+          const a = document.createElement("a");
+          a.href = r.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = r.label;
+          res.appendChild(a);
+        }
+
         const toggle = document.createElement("button");
         toggle.className = "materials-toggle";
         toggle.type = "button";
@@ -422,17 +436,6 @@ function render() {
             ? "📚 Свернуть материалы"
             : "📚 Материалы (" + item.resources.length + ")";
         });
-
-        const res = document.createElement("div");
-        res.className = "resources";
-        for (const r of item.resources) {
-          const a = document.createElement("a");
-          a.href = r.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = r.label;
-          res.appendChild(a);
-        }
 
         body.appendChild(toggle);
         body.appendChild(res);
